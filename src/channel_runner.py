@@ -1311,9 +1311,22 @@ def _pick_viral_long_short(channel: Dict[str, Any], slot: int,
 # Within those limits the EARLIEST good clip goes next, so the story is told in order.
 
 def _story_cfg(channel: Dict[str, Any]) -> Dict[str, Any]:
-    cfg = {"start_date": "2024-05-01", "stages": [], "lag_days": 21}
+    cfg = {"start_date": "2024-05-01", "start_name": "the start", "stages": [], "lag_days": 21}
     cfg.update(channel.get("story") or {})
     return cfg
+
+
+def _story_stages(scfg: Dict[str, Any]) -> list:
+    """[(start_ts, name)] oldest first; a stage is a date string or {date, name}."""
+    out = [(_iso_ts(scfg["start_date"]), scfg.get("start_name") or "the start")]
+    for s in scfg.get("stages") or []:
+        d, n = (s.get("date"), s.get("name")) if isinstance(s, dict) else (s, str(s))
+        out.append((_iso_ts(d), n or str(d)))
+    return sorted(out)
+
+
+def _stage_of(stages: list, ts) -> int:
+    return max(0, sum(1 for s, _ in stages if (ts or 0) >= s) - 1)
 
 
 def _iso_ts(s) -> float:
@@ -1334,8 +1347,20 @@ def _story_day(ts) -> str:
 
 
 def _story_context(channel: Dict[str, Any], video: Dict[str, Any]) -> str:
-    lines = [f"This clip was posted on {_story_day(video.get('timestamp'))}."]
+    stages = _story_stages(_story_cfg(channel))
+    ts = video.get("timestamp") or 0
+    lines = [f"This clip was posted on {_story_day(ts)}; life stage: {stages[_stage_of(stages, ts)][1]}."]
     rows = _story_uploads(channel["id"], 6)
+    if rows:
+        top = rows[0]["tiktok_timestamp"]
+        lines.append(f"The channel's story has already reached {_story_day(top)}; life stage: "
+                     f"{stages[_stage_of(stages, top)][1]}.")
+        if _stage_of(stages, ts) < _stage_of(stages, top):
+            lines.append("WARNING: this clip is from an EARLIER life stage than the story has reached - "
+                         "it must NOT be uploaded (worth_uploading false).")
+        elif ts < top:
+            lines.append(f"This clip is {round((top - ts) / 86400)} days older than the newest upload but in the "
+                         "same life stage: fine only if it does not contradict what viewers already saw.")
     if rows:
         lines.append("Latest uploads of this channel (newest first):")
         lines += [f"- {_story_day(r['tiktok_timestamp'])} [{'long' if r['format_type'] == 'longform' else 'short'}] "
@@ -1364,10 +1389,10 @@ def _pick_story_order(channel: Dict[str, Any], slot: int,
         pool[vid] = {**pool.get(vid, {}), **{k: v for k, v in e.items() if v is not None}, "id": vid}
 
     start = _iso_ts(scfg["start_date"])
-    stages = sorted(_iso_ts(s) for s in scfg.get("stages") or [])
+    stages = _story_stages(scfg)
 
     def stage(ts):
-        return sum(1 for s in stages if ts >= s)
+        return _stage_of(stages, ts)
 
     ups = _story_uploads(channel_id)
     own = max([start] + [r["tiktok_timestamp"] for r in ups if r["format_type"] == fmt])
@@ -1464,6 +1489,8 @@ def _run_viral_long_short(channel, video, slot, run_id, dry_run, result):
                 return _skip(f"Claude: not worth uploading - {meta.get('why', '')[:150]}")
             if meta:
                 title, desc = meta["title"], meta["description"]
+                if kind == "short" and "#shorts" not in title.lower() and len(title) + 8 <= 100:
+                    title = title.rstrip() + " #shorts"   # Claude sometimes drops it
 
     youtube_id = _upload_video(channel, video, local_file, kind == "short", slot, dry_run,
                                title_override=title, description_override=desc)

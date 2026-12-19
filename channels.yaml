@@ -33,9 +33,11 @@ channels:
       short_min_seconds: 10
     story:
       start_date: "2024-05-01"     # first pregnancy announced (reveal to Gramps 2 May, husband 6 May, gender reveal 11-13 May)
+      start_name: "pregnant with her first baby, Ollie"
       stages:                      # a new life stage begins - never go back to an earlier stage
-        - "2024-10-16"             # Ollie born
-        - "2026-09-13"             # baby #2 announced (due March 2027) - ADD the birth date when baby #2 arrives
+        - {date: "2024-10-16", name: "Ollie is born - baby and toddler life (not pregnant)"}
+        - {date: "2026-09-13", name: "pregnant with baby #2, a boy due March 2027, with toddler Ollie"}
+        # ADD {date, name} for baby #2's birth when it happens
       lag_days: 21                 # long and Short never more than 3 weeks apart in her story
     ad_words: "#\\w*partner\\b|#ad\\b|\\bad \\||use code|code:? ?[a-z0-9]{5,}|% off|gave us|#gifted|amazon ?finds|#founditonamazon|#amazonmusthaves|shop my|\\bltk\\b"
     ad_promo_codes: true

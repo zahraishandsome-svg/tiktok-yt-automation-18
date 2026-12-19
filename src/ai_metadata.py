@@ -143,10 +143,12 @@ def write(video_path: Path, caption: str, lang: str, channel_id: str, tiktok_vid
         if skip_rules:
             content.append({"type": "text", "text": "CHANNEL SKIP RULES (worth_uploading false when broken): " + skip_rules})
         if story:
-            content.append({"type": "text", "text": "STORY ORDER (this channel retells her life in time order; "
-                            "worth_uploading false if this clip would jump BACK to an earlier life stage than the "
-                            "latest uploads, e.g. pregnant again after the baby was born; write the title so it "
-                            "fits this point of her story):\n" + story})
+            content.append({"type": "text", "text": "STORY ORDER - HARD RULE (this channel retells her life in time "
+                            "order for viewers who follow along): set worth_uploading FALSE when this clip belongs to an "
+                            "EARLIER life stage than the story has already reached (for example she is pregnant in this "
+                            "clip but the channel already showed the baby born), or when it would contradict what viewers "
+                            "already saw. Check the stage lines below and say in why which stage the clip is from. Write "
+                            "the title so it fits this point of her story:\n" + story})
         if transcript:
             content.append({"type": "text", "text": "TRANSCRIPT of what the creator says (automatic, may have "
                             "small errors; the truth about the story):\n" + transcript[:14000]})
