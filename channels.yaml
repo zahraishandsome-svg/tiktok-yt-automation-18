@@ -1,0 +1,69 @@
+# TikTok to YouTube Channel Pairs
+
+channels:
+  - id: channel_15
+    # Owner 2026-12-19: rebrand of a vacant channel (its old videos made Private) for TikTok @ellie_juengel. 1 LONG + 1 SHORT a day, cloud only.
+    # Owner: "videos sahi order k sath lgani hai ... asa na ho k oska baby paida ho jaye aur tum babies wali videos
+    # lgana shuru krdo phr pregnant wali bhi" -> upload_mode story_order (her life retold forward in time).
+    tiktok_username: "ellie_juengel"
+    youtube_channel_name: "Ellie Juengel"
+    google_credentials_file: "credentials/channel_15_client_secret.json"
+    oauth_token_file: "tokens/channel_15_token.json"
+    videos_per_day: 2
+    description_footer: ""
+    default_tags:
+      - mom life
+      - family vlog
+      - pregnancy
+      - day in my life
+      - toddler mom
+    youtube_category_id: "22"
+    enabled: true
+    ai_longform_metadata: English
+    ai_meta_transcript: true
+    max_retry_days: 7
+    shorts_max_seconds: 180
+    upload_mode: story_order
+    # slot 1 = LONG (>3 min) at 18:00 UTC (1 PM ET), slot 2 = SHORT (10-180 s) at 15:00 UTC (10 AM ET).
+    # Only clips with good views: long >= 150K, Short >= 200K.
+    viral:
+      slot_kinds: {1: long, 2: short}
+      long_min_views: 150000
+      short_min_views: 200000
+      short_min_seconds: 10
+    story:
+      start_date: "2024-05-01"     # first pregnancy announced (reveal to Gramps 2 May, husband 6 May, gender reveal 11-13 May)
+      stages:                      # a new life stage begins - never go back to an earlier stage
+        - "2024-10-16"             # Ollie born
+        - "2026-09-13"             # baby #2 announced (due March 2027) - ADD the birth date when baby #2 arrives
+      lag_days: 21                 # long and Short never more than 3 weeks apart in her story
+    ad_words: "#\\w*partner\\b|#ad\\b|\\bad \\||use code|code:? ?[a-z0-9]{5,}|% off|gave us|#gifted|amazon ?finds|#founditonamazon|#amazonmusthaves|shop my|\\bltk\\b"
+    ad_promo_codes: true
+    source_catalog: data/source_catalog_ellie_juengel.json
+    max_download_candidates: 6
+    ai_niche: >-
+      Ellie Juengel: a young US mom from Michigan (husband Zach, son Ollie born 16 Oct 2024, doodle Matilda, close
+      sisters incl. Clara, 98-year-old Gramps). The channel retells her life IN ORDER from her first pregnancy (May
+      2024): telling family, the gender reveal, pregnancy weeks and OB appointments, Ollie's birth, the baby year,
+      toddler life, birthdays, garage sales and house hunting, then her second pregnancy (baby boy due March 2027).
+      Audience: US moms and moms-to-be. A clip is worth uploading when it is relatable, has a hook in the first 2-3
+      seconds and a clear payoff. SHORT title: our own English hook from the clip and her caption, true to that
+      moment of her story, like "Telling my husband we're having a baby 😭" or "I asked my nephew for baby tips",
+      then 1 emoji, 2 hashtags (#momlife #pregnancy #babyboy #familyvlog ...) and #shorts, under 100 characters.
+      Short DESCRIPTION: 1-2 lines in her voice, a comment question, "Subscribe to follow our family's story!", last
+      line 5 hashtags. LONG title: FORMAT WORDS in caps + the most specific TRUE detail in *asterisks* in lowercase,
+      e.g. "34 WEEK OB APPOINTMENT VLOG *the baby flipped*", "GENDER REVEAL PARTY PREP *2 days to go*",
+      "HOUSE HUNTING VLOG *house #2 has great bones*", 45-90 characters, no hashtags, caps for the format words only
+      (this overrides the general no-ALL-CAPS rule). Use the pregnancy week, the baby's age or the stage only if the
+      caption, transcript or frames show it. Long DESCRIPTION: first person, 2-4 short lines of what happens (true
+      facts only), one line inviting comments and subscribing, last line 5 hashtags. No links, no codes, no brand
+      promotion, under 600 characters.
+    ai_skip_rules: >-
+      a paid ad or brand deal (#ad, a brand partner, a product shown as a sponsor, "use my code", a product haul);
+      a clip that cannot be understood on its own (a part 2, or a reply/stitch that makes no sense without the other video); a sad or heavy
+      topic (loss, illness, grief); politics or religion as the main topic; another family's child as the main subject
+    thumbnail_style: us_family_vlog
+    repost_fallback: false
+    slot_publish_times_utc:
+      1: "18:00"   # LONG, 1 PM ET
+      2: "15:00"   # SHORT, 10 AM ET
